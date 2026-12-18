@@ -18,3 +18,37 @@ jobs:
           persist-credentials: false
       - name: Verify fractional partitions and the four-summand comparison
         run: python3.12 -B verify.py
+
+  lean:
+    name: Lean build and axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: lean
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: lean
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Fetch compiled dependencies for the imported mathlib modules
+        run: |
+          mapfile -t modules < <(git grep -h '^import Mathlib\.' -- '*.lean' | cut -d' ' -f2 | sort -u)
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+      - name: Build all proofs
+        run: lake --wfail build
+      - name: Audit the transitive axiom dependencies
+        run: lake env lean -DwarningAsError=true Audit.lean
+      - name: Replay the project declarations in the Lean kernel
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: lake env leanchecker --verbose MMT

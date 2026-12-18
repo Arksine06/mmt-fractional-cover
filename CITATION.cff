@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "Please cite the research note and the revision used. Credit the original sources in Section 5 for their results, including OpenAI Codex and Cinna Davis for the specified-endpoint estimate."
 type: software
-title: "Exact checks for A fractional cover bound for sumsets"
+title: "Lean proofs and exact checks for A fractional cover bound for sumsets"
 authors:
   - name: "Arksine"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-19
 repository-code: "https://github.com/Arksine06/mmt-fractional-cover"
 preferred-citation:

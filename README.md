@@ -2,7 +2,7 @@
 
 **Arksine** · Research note v1.0.0 · 19 December 2026
 
-[Read the five-page note](note.pdf) · [LaTeX source](note.tex) · [Exact checks](verify.py) · [Citation](CITATION.cff)
+[Read the five-page note](note.pdf) · [LaTeX source](note.tex) · [Lean proofs](lean/README.md) · [Exact checks](verify.py) · [Citation](CITATION.cff)
 
 This note derives [Madiman–Marcus–Tetali Conjecture 3.8](https://arxiv.org/pdf/0901.0055v3#page=17) from an entropy estimate in a different problem. It also asks when arbitrary overlapping blocks give a better numerical bound than grouping summands and applying a complete-layer inequality once.
 
@@ -48,9 +48,25 @@ For four summands, the note constructs actual sumsets where only the blocks $12,
 
 Cartesian powers make the ratio of the two upper bounds unbounded while keeping four summands. This comparison does not cover changing the starting set, decomposing the ambient product or iterating other theorems. In fact a suitable slice of the example immediately attains the actual minimum.
 
-## Reproduce the checks
+## Machine-checked proofs
 
-Run from this directory with Python 3.12 and its standard library.
+The [Lean 4 project](lean/README.md) proves Theorem 1 and all three assertions of Proposition 2. The [four-summand proof](lean/MMT/Four.lean) starts with explicit sets in a finite abelian group, computes both optima and the true minimum growth, proves uniqueness of the optimal cover, and makes the ratio arbitrarily large using Cartesian powers.
+
+To check the proofs with [elan](https://github.com/leanprover/elan) installed, run the following commands from the repository root.
+
+```sh
+cd lean
+lake exe cache get
+lake --wfail build
+lake env lean -DwarningAsError=true Audit.lean
+lake env leanchecker MMT
+```
+
+The [proof guide](lean/README.md) maps the displayed equations to Lean declarations and explains where the formal proofs take a different route. The [audit](lean/Audit.lean) checks transitive axiom dependencies. These checks concern the formal statements. They do not certify priority or constitute peer review.
+
+## Reproduce the finite checks
+
+Run from the repository root with Python 3.12 and its standard library.
 
 ```sh
 python -B verify.py
@@ -62,6 +78,6 @@ To rebuild the PDF with Tectonic, run `tectonic note.tex`. The first build may n
 
 ## Citation and scope
 
-This is an unrefereed, AI-assisted research note. Arksine used OpenAI Codex for mathematical exploration, literature checking, writing and the verification script. No priority claim is made. For the original results please cite the authors and specific sources listed on [page 5](note.pdf#page=5), including the [upstream citation instructions](https://github.com/1337isnot1337/solved-conjectures/blob/main/CITATION.cff).
+This is an unrefereed, AI-assisted research note. Arksine used OpenAI Codex for mathematical exploration, literature checking, writing, the verification script and the Lean formalization. No priority claim is made. For the original results please cite the authors and specific sources listed on [page 5](note.pdf#page=5), including the [upstream citation instructions](https://github.com/1337isnot1337/solved-conjectures/blob/main/CITATION.cff).
 
 To refer to this particular deduction and example, cite Arksine, *A fractional cover bound for sumsets*, research note v1.0.0 (2026), and the revision used. [Citation metadata](CITATION.cff) is included.
