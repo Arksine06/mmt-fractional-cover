@@ -10,7 +10,7 @@ The key estimate is due to the **OpenAI Codex and [Cinna Davis](https://itsdavis
 
 ## The statement
 
-Let $A,B_1,\ldots,B_k$ be finite nonempty subsets of an abelian group. Let $K=\{1,\ldots,k\}$ and write $B_I=\sum_{i\in I}B_i$. For nonnegative real weights on nonempty blocks with $\sum_{I\ni i}\lambda_I\ge 1$ for every $i$, we have
+For $k\ge 1$, let $A,B_1,\ldots,B_k$ be finite nonempty subsets of an abelian group. Let $K=\{1,\ldots,k\}$ and write $B_I=\sum_{i\in I}B_i$. For nonnegative real weights on nonempty blocks with $\sum_{I\ni i}\lambda_I\ge 1$ for every $i$, we have
 
 ```math
 \min_{\varnothing\ne T\subseteq A}\frac{|T+B_K|}{|T|}
