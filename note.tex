@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{192F46}
+\definecolor{link}{HTML}{00675C}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={A fractional cover bound for sumsets},
+  pdfauthor={Arksine},pdfsubject={Madiman--Marcus--Tetali Conjecture 3.8}}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\hsec}[2]{\par\bigskip{\large\bfseries\color{ink}#1\quad #2\par}\smallskip}
+\newcommand{\subh}[1]{\par\smallskip\textbf{\color{ink}#1.}\enspace}
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\bref}[1]{\hyperlink{src#1}{[#1]}}
+\newcommand{\bib}[1]{\par\smallskip\hypertarget{src#1}{}\textbf{\color{ink}[#1]}\enspace}
+\newcommand{\upstream}{\href{https://github.com/1337isnot1337/solved-conjectures}{\emph{Solved conjectures in combinatorics and number theory}}}
+\newcommand{\davis}{\href{https://itsdavis.com/}{Cinna Davis}}
+\newcommand{\rows}{\href{https://github.com/1337isnot1337/solved-conjectures/blob/992f96bdf2eb95abe811874b520ef8d03a323e9c/results/bulinski-rectangular-density/ROWS.md\#L50-L72}{\emph{A row criterion for the rectangular geometric mean}, \S2, (3)}}
+\newcommand{\repo}{\href{https://github.com/Arksine06/mmt-fractional-cover}{Arksine06/mmt-fractional-cover}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{link}ARKSINE\hfill FRACTIONAL COVERS OF SUMSETS}\let\@evenhead\@oddhead
+  \def\@oddfoot{\small\sffamily\color{ink}\repo\hfill \thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\begin{document}
+{\color{ink}\huge\bfseries A fractional cover bound for sumsets\par}
+{\large\color{ink}On Conjecture 3.8 of Madiman, Marcus and Tetali\par}
+{\small Arksine \quad $\cdot$ \quad 19 December 2026 \quad $\cdot$ \quad Research note v1.0.0\par}
+\medskip
+{\color{link}\hrule}
+\medskip
+
+\textbf{Abstract.}
+A weighted entropy estimate in a note on Bulinski's rectangular density questions
+by OpenAI Codex and \davis{} \bref{CD} yields the full fractional cover inequality
+of Madiman, Marcus and Tetali \bref{MMT} via a capacitated matching.
+We give the deduction and compare its bound with one application of the
+complete-layer theorem after arbitrary grouping. With the starting set fixed,
+four summands are necessary and sufficient for a strict improvement.
+The ratio of these two bounds can be arbitrarily large.
+We make no priority claim.
+
+\hsec{1}{The inequality}
+
+Let $A,B_1,\ldots,B_k$ be finite nonempty subsets of an abelian group,
+$k\ge1$. Write $K=\{1,\ldots,k\}$ and $B_I=\sum_{i\in I}B_i$ for the sumset,
+with $B_\varnothing=\{0\}$. Define
+\[
+ r(I)=\frac{|A+B_I|}{|A|},\qquad
+ \mu=\min_{\varnothing\ne T\subseteq A}\frac{|T+B_K|}{|T|}.
+\]
+\textbf{Theorem 1 (Conjecture 3.8 of \bref{MMT}).}
+If the nonempty blocks have real weights $\lambda_I\ge0$ with
+$\sum_{I\ni i}\lambda_I\ge1$ for every $i\in K$, then
+\begin{equation}
+ \mu\ \le\ \prod_{\varnothing\ne I\subseteq K} r(I)^{\lambda_I}.
+\end{equation}
+A minimizer $T$ on the left works simultaneously for every cover.
+The right side uses the original set $A$ throughout.
+
+\subh{Reducing to exact coverage}
+Whenever $J\subseteq I$, a translate of $A+B_J$ lies in $A+B_I$, so
+$r(J)\le r(I)$. For an overcovered index $i$, move just its surplus weight,
+possibly in pieces, from blocks $I$ containing $i$ to $I\setminus\{i\}$.
+This leaves every other coverage unchanged and does not increase the product.
+We may discard empty blocks since $r(\varnothing)=1$.
+After one pass the weights form a fractional partition, with all coverages one.
+
+\subh{Choosing the endpoints}
+Write $\mu=a/b$ with $a,b$ positive integers. Join $x\in A$ to $y\in A+B_K$
+when $y-x\in B_K$. Make $a$ copies of each left vertex and $b$ of each right
+vertex, retaining all copies of each edge. A set of left copies over $T\subseteq A$
+has $b|T+B_K|\ge a|T|$ neighbors, at least its own size. Hall's theorem \bref{H}
+gives a matching covering the left side.
+
+Read the original endpoints $(X,Y)$ of a uniformly chosen matched edge.
+Then $X$ is uniform on $A$ and $\Pr(Y=y)\le 1/(\mu|A|)$. Thus for Shannon
+entropy with natural logarithms,
+\begin{equation}
+ H(Y)-H(X)\ \ge\ \log\mu.
+\end{equation}
+This is the direction of the magnification ratio argument we need
+\bref{LN}, \bref{NNZ}. It does not require $Y$ to be uniform. Starting from
+all of $A$ is essential here. If instead we sampled from a minimizer $T$,
+the later entropy bounds would involve the partial expansions of $T$.
+
+\newpage
+\hsec{2}{One distribution for every block}
+
+\textbf{Endpoint estimate \bref{CD}.}
+Fix feasible marginal laws of $X$ and $Y$ with
+$Y=X+\sum_{i\in K}D_i$ and $D_i\in B_i$. For $I\subseteq K$ let
+$Z_I=X+\sum_{i\in I}D_i$. There is one law of the whole tuple under which
+\begin{equation}
+ \sum_I w_I H(Z_I)\ \ge\ (1-q)H(X)+qH(Y)
+\end{equation}
+whenever $w_I\ge0$, $\sum_Iw_I=1$ and $\sum_{I\ni i}w_I=q$ for every $i$.
+This is equation (3) in \rows{}.
+We include the argument to make explicit why overlapping blocks are allowed.
+
+\subh{A common maximum}
+Maximize $H(X,D_K)$ over the feasible laws, writing $D_I$ for the
+\emph{tuple} of increments in $I$. Fix the two endpoint marginals separately,
+leaving their joint law free. The feasible set is nonempty and compact in
+a finite probability simplex. Entropy is continuous, so a maximizer exists.
+Write $H_*$ for its entropy.
+
+For a fixed $I$ let $I^c=K\setminus I$ and put
+\[
+ L=(X,D_I),\qquad R=(Y,D_{I^c}).
+\]
+Each side determines $Z_I$, and together they determine the full path.
+In each positive-probability fiber of $Z_I$, pair the two sides independently
+using their conditional laws. Every new pair fits together because
+$X+\sum_{i\in I}D_i=Y-\sum_{i\notin I}D_i$. The new path law preserves
+both endpoint marginals and respects all the increment sets.
+Its entropy is $H(L)+H(R)-H(Z_I)$. This is at least $H_*$ by conditional
+subadditivity and at most $H_*$ by maximality. Hence, at the original
+maximizer, for every $I$,
+\begin{equation}
+ H(Z_I)=H(X,D_I)+H(Y,D_{I^c})-H_* .
+\end{equation}
+In particular the left side is submodular in $I$, since taking complements
+preserves submodularity. This argument uses the recombination method of
+\bref{NNZ} as applied to all cuts in \bref{CD}.
+
+\subh{Averaging}
+Expand $H(D_I\mid X)$ in increasing index order. Conditioning each included
+increment on all previous increments can only decrease its entropy. Thus
+$\sum_I w_IH(D_I\mid X)\ge qH(D_K\mid X)$. The same argument for
+$H(D_{I^c}\mid Y)$ gives coefficient $1-q$. Since
+$H(X,D_K)=H(Y,D_K)=H_*$, averaging (4) gives
+\[
+\begin{aligned}
+ \sum_I w_I H(Z_I)
+ &\ge H(X)+H(Y)-H_*+ q(H_*-H(X))+(1-q)(H_*-H(Y))\\
+ &=(1-q)H(X)+qH(Y).
+\end{aligned}
+\]
+
+\subh{Completing the proof}
+For the endpoints in (2), choose one decomposition of each possible
+$Y-X$ into allowed increments. This gives feasibility.
+Set $c=\sum_I\lambda_I\ge1$, $w_I=\lambda_I/c$ and $q=1/c$.
+The choice of a maximizing law in (3) preserves both entropies in (2). Since
+$Z_I$ takes values in $A+B_I$, we obtain
+\[
+ \log\mu\le H(Y)-H(X)
+ \le \sum_I\lambda_I\bigl(H(Z_I)-H(X)\bigr)
+ \le \sum_I\lambda_I\log r(I).
+\]
+Exponentiation proves (1). \hfill$\square$
+
+\newpage
+\hsec{3}{When does a general cover help?}
+
+Fix the original set $A$. Write $F$ for the least right side of (1) over
+all fractional covers. The reduction in Section 1 allows us to minimize over
+the compact polytope of fractional partitions on nonempty blocks.
+
+For comparison, partition $K$ into $m$ disjoint nonempty groups
+$P_1,\ldots,P_m$. Regard each $B_{P_j}$ as one summand. For $1\le\ell<m$,
+Theorem 1.3 of Gyarmati, Matolcsi and Ruzsa \bref{GMR} gives the bound
+\[
+ G(P,\ell)=
+ \left(\prod_{\substack{J\subseteq\{1,\ldots,m\}\\ |J|=\ell}}
+ r\left(\bigcup_{j\in J}P_j\right)\right)^{1/\binom{m-1}{\ell-1}} .
+\]
+Also allow $\ell=m$ for the trivial bound $r(K)$. Let $G$ be the least of
+these numbers. Each choice gives a fractional partition. Taking convex
+combinations of the weight vectors cannot improve on $G$, since the log
+of the bound is linear in the weights.
+
+\textbf{Proposition 2.} We have $\mu\le F\le G$. For $k\le3$, $F=G$.
+For $k=4$ there are examples with $G/F$ arbitrarily large.
+
+\subh{At most three summands}
+For $k=1,2$ every fractional partition is a mixture of ordinary partitions.
+For $k=3$ remove any weight on $K$ and rescale the rest to unit coverage,
+unless all the weight was on $K$. Denote the three pair weights by $a,b,c$
+and set $s=a+b+c$. Each pairwise sum of these weights is at most one.
+The singleton weights are determined.
+
+If $s\le1$, use the three ordinary partitions consisting of a pair and a
+singleton with coefficients $a,b,c$, and the all-singletons partition with
+coefficient $1-s$. If $s>1$, use the triangle (all pairs with weight $1/2$)
+with coefficient $2(s-1)$. Give the three pair-plus-singleton partitions
+coefficients $a-(s-1), b-(s-1), c-(s-1)$. These are nonnegative, the
+coefficients sum to one, and the pair weights agree. This proves $F=G$.
+
+\subh{Four summands}
+Let $H_j=\bb F_5^j$, $L=\bb Z/6\bb Z$ and
+\[
+ C_j=(H_j\times\{0\})\cup(\{0\}\times(L\setminus\{0\})).
+\]
+In $\bb F_5\times(H_2\times L)\times(H_4\times L)$ set
+\[
+ \begin{aligned}
+ A&=\{0\}\times C_2\times C_4,\\
+ B_i&=\bb F_5\times(D_i\times\{0\})\times(\bb F_5 e_i\times\{0\}).
+ \end{aligned}
+\]
+Here $e_i$ are the standard basis vectors of $H_4$, $D_1=\{0\}$ and
+$D_2,D_3,D_4$ are the lines in $H_2$ spanned by $(1,0),(0,1),(1,1)$,
+respectively. The zero label of $C_j$ is a full copy of $H_j$. The five
+other labels each start as one point. Hence for a subspace $V\le H_j$,
+\[
+ |C_j+(V\times\{0\})|=5^j+5|V|.
+\]
+
+\newpage
+\hsec{4}{Exact costs and a certificate of optimality}
+
+For nonempty $I$, put $t=625/63$, so $9<t<10$. The subspace dimensions
+in the two labelled factors give
+\[
+ r(I)=5\,\frac{25+5\cdot5^{\min(2,|I\setminus\{1\}|)}}{30}
+           \,\frac{625+5\cdot5^{|I|}}{630}.
+\]
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Block & $1$ & $i\ne1$ & $1i$ & $ij$ ($i,j\ne1$) & Triples & $K$\\
+\midrule
+$r(I)$ & $325/63$ & $1625/189$ & $t$ & $3t$ & $5t$ & $15t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We write $ij$ for $\{i,j\}$, and similarly for triples.
+
+\subh{Grouped layers}
+The full block gives $15t$. With two groups the singleton layer
+costs at least $\min(25t,3t^2)>15t$. With three or four groups the
+singleton layer costs more than $25t$ or $5^4$, respectively.
+For three groups the pair layer has two triples and one pair, giving at least
+$5t\sqrt{t}>15t$. For four groups the pair and triple layers give
+$3t^2$ and $(5t)^{4/3}$, respectively, both larger than $15t$. Hence $G=15t$.
+
+\subh{All covers}
+Take weights $1/3$ on each of $12,13,14$ and $2/3$ on $234$.
+This balanced collection already appears in \bref{LGS}.
+It has unit coverage and gives $t(5t)^{2/3}<15t$, since $25t^2<15^3$.
+
+To certify optimality put $b=(5t)^{1/3}$ and
+$(d_1,d_2,d_3,d_4)=(t/b,b,b,b)$. All $d_i$ lie strictly between $1$ and $5$.
+On every nonempty block $\prod_{i\in I}d_i\le r(I)$.
+Equality holds precisely on the four chosen blocks. Indeed $3<b<4$,
+so $b^2<3t$ on the other pairs and $tb<5t$ on the other triples.
+The full block was checked above. Consequently any cover satisfies
+\[
+ \prod_I r(I)^{\lambda_I}
+ \ \ge\ \prod_i d_i^{\sum_{I\ni i}\lambda_I}
+ \ \ge\ \prod_i d_i=t(5t)^{2/3}.
+\]
+Equality requires unit coverage and support on the four tight blocks.
+If $234$ has weight $v$, each chosen pair has weight $1-v$ and
+$3(1-v)=1$. Thus the optimum $F$ has unique weights on the nonempty blocks.
+
+\subh{Taking powers}
+Replace $A$ and each $B_i$ by their $n$-fold Cartesian powers,
+keeping four summands. Each $r(I)$ becomes $r(I)^n$. Thus the ratio
+of the two optimized bounds becomes $(15/(5t)^{2/3})^n$, which tends
+to infinity. This proves Proposition 2. \hfill$\square$
+
+\subh{Scope}
+In the original example $G\approx148.81$ and $F\approx133.93$, yet
+$\mu=5$. Every nonempty subset of $A$ expands at least fivefold in
+the first coordinate. The slice with both labels zero attains that factor.
+The comparison concerns direct bounds on the original $A$.
+It allows no preliminary change of starting set or iteration of other results.
+
+\newpage
+\hsec{5}{Sources and reproducibility}
+
+The numbering below follows the linked manuscripts. Our use of the
+endpoint estimate is independent of the other claims on rectangular density.
+The purpose of this note is to record the implication for \bref{MMT} and to
+exhibit sumsets that make a familiar balanced collection uniquely optimal.
+This is an unrefereed, AI-assisted note by Arksine. OpenAI Codex assisted
+with the derivation, literature search, writing and computation.
+
+\subh{Prior work on the endpoint estimate}
+We credit OpenAI Codex and \davis{} for the collection \upstream{}
+(\href{https://itsdavis.com/solved-conjectures/}{catalogue}).
+The collection's
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/main/CITATION.cff}{current citation instructions}
+use these names. The
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/992f96bdf2eb95abe811874b520ef8d03a323e9c/CITATION.cff}{archived collection record}
+lists Cinna Davis and GPT-6.2 Astra.
+
+\begingroup\small
+\bib{CD} OpenAI Codex and Cinna Davis.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/main/results/bulinski-rectangular-density/PROOF.md}{\emph{Strict growth for rectangular density}},
+supplement \rows{}.\newline
+\texttt{results/bulinski-rectangular-density/ROWS.md},
+\href{https://github.com/1337isnot1337/solved-conjectures/commit/992f96bdf2eb95abe811874b520ef8d03a323e9c}{revision 992f96b}, 12 December 2026.
+The original rectangular density questions are due to Kamil Bulinski \bref{B}.
+
+\bib{B} Kamil Bulinski.
+\href{https://doi.org/10.37236/6221}{Multidimensional lower density versions of Pl\"unnecke's inequality}.
+\emph{Electronic Journal of Combinatorics} 24(3) (2017), P3.34. Questions 7.1--7.3.
+
+\bib{MMT} Mokshay Madiman, Adam W. Marcus and Prasad Tetali.
+\href{https://doi.org/10.1002/rsa.20385}{Entropy and set cardinality inequalities for partition-determined functions}.
+\emph{Random Structures \& Algorithms} 40 (2012), 399--424.
+\href{https://arxiv.org/pdf/0901.0055v3\#page=17}{arXiv:0901.0055v3}, Theorem 3.6 and Conjecture 3.8, pp. 16--17.
+
+\bib{GMR} Katalin Gyarmati, M\'at\'e Matolcsi and Imre Z. Ruzsa.
+\href{https://doi.org/10.1007/978-3-540-85221-6_10}{Pl\"unnecke's inequality for different summands}.
+In \emph{Building Bridges}, Bolyai Society Mathematical Studies 19 (2008), 309--320.
+\href{https://arxiv.org/pdf/0810.1488v1\#page=2}{arXiv:0810.1488v1}, Theorem 1.3.
+
+\bib{H} Philip Hall.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}.
+\emph{Journal of the London Mathematical Society} 10 (1935), 26--30.
+
+\bib{LN} Chin Wa Lau and Chandra Nair.
+\href{https://doi.org/10.1109/TIT.2025.3557796}{Information inequalities via ideas from additive combinatorics}.
+\emph{IEEE Transactions on Information Theory} 71 (2025), 4055--4068.
+\href{https://arxiv.org/pdf/2312.11017v3\#page=9}{arXiv:2312.11017v3}, Theorem 7.
+
+\bib{NNZ} Chandra Nair, Aref Namayandeh and Zhaobang Zhu.
+\href{https://arxiv.org/abs/2610.11614v1}{From an entropic inequality for sums in abelian groups to the theorems of Ruzsa and Pl\"unnecke}.
+Preprint, arXiv:2610.11614v1 (2026).
+\href{https://arxiv.org/pdf/2610.11614v1\#page=2}{Theorem 2.1}, Theorem 2.9 and Appendix A.
+
+\bib{LGS} Dylan Laplace Mermoud, Michel Grabisch and Peter Sudh\"olter.
+\href{https://doi.org/10.1016/j.dam.2023.07.025}{Minimal balanced collections and their application to core stability and other topics of game theory}.
+\emph{Discrete Applied Mathematics} 341 (2023), 60--81.
+\href{https://arxiv.org/pdf/2507.05898v1\#page=4}{arXiv:2507.05898v1}, p. 4, examples 2 and 3.
+\endgroup
+
+\subh{Exact checks}
+Run \texttt{python -B verify.py} with Python 3.12 in \repo.
+The script checks the small fractional partitions and the four-summand costs
+using integer and rational arithmetic. The proofs above stand independently of
+the finite checks.
+\end{document}
